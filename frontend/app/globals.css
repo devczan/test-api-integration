@@ -1,0 +1,167 @@
+:root {
+  --bg: #f2f5f7;
+  --surface: #ffffff;
+  --ink: #17212b;
+  --muted: #5d6b79;
+  --line: #dde3e9;
+  --nav: #14202b;
+  --nav-ink: #c9d3dd;
+  --teal: #1f6f8b;
+  --green: #2f7d5b;
+  --amber: #c98a1a;
+  --slate: #4a5a6a;
+  --danger: #b6403a;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p { margin: 0; }
+
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* Shell */
+.shell {
+  display: grid;
+  grid-template-columns: 232px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: var(--nav);
+  color: var(--nav-ink);
+  padding: 24px 16px;
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px 24px;
+  font-weight: 650;
+  font-size: 17px;
+  color: #fff;
+}
+
+.sidebar__mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--teal);
+}
+
+.sidebar__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+
+.sidebar__link {
+  display: block;
+  padding: 9px 10px;
+  border-radius: 7px;
+  color: var(--nav-ink);
+  text-decoration: none;
+}
+
+.sidebar__link--active { background: rgba(255, 255, 255, 0.1); color: #fff; font-weight: 550; }
+.sidebar__link--off { opacity: 0.5; cursor: default; }
+
+.main { padding: 32px clamp(20px, 4vw, 44px) 48px; min-width: 0; }
+
+.page-head { margin-bottom: 24px; }
+.page-head__title { font-size: 26px; font-weight: 650; letter-spacing: -0.01em; }
+.page-head__sub { color: var(--muted); margin-top: 4px; }
+
+/* KPI cards */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.kpi {
+  --accent: var(--teal);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.kpi--teal { --accent: var(--teal); }
+.kpi--green { --accent: var(--green); }
+.kpi--amber { --accent: var(--amber); }
+.kpi--slate { --accent: var(--slate); }
+
+.kpi__label { font-size: 14px; font-weight: 500; color: var(--muted); }
+.kpi__value { font-size: 36px; font-weight: 650; letter-spacing: -0.02em; margin-top: 6px; line-height: 1.15; }
+.kpi__hint { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.kpi__error { color: var(--danger); font-size: 14px; margin-top: 8px; }
+.kpi__skeleton { height: 40px; width: 60%; margin-top: 8px; }
+
+/* Chart panels */
+.chart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.panel__title { font-size: 17px; font-weight: 600; }
+.panel__desc { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.panel__body { margin-top: 16px; height: 300px; }
+.panel__error { color: var(--danger); }
+.panel__skeleton { height: 100%; }
+
+.placeholder {
+  height: 100%;
+  border: 1.5px dashed var(--line);
+  border-radius: 8px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--muted);
+  padding: 16px;
+}
+.placeholder__sub { font-size: 13px; margin-top: 4px; }
+
+/* Loading skeleton */
+.skeleton {
+  background: linear-gradient(90deg, #e8edf1 25%, #f3f6f8 50%, #e8edf1 75%);
+  background-size: 200% 100%;
+  border-radius: 8px;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chart-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar { padding: 14px 16px; }
+  .sidebar__brand { padding-bottom: 10px; }
+  .sidebar__list { grid-auto-flow: column; overflow-x: auto; }
+  .kpi-grid { grid-template-columns: 1fr; }
+}
